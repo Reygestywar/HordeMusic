@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+logoFile="logo.png"
+
+[[mods]]
+modId="hordemusic"
+version="1.0.1"
+displayName="Horde Music"
+authors="Serinasya"
+credits="Built to work with The Hordes by Smileycorp."
+description='''
+Plays your own song(s) while a horde event from The Hordes is running.
+Volume steps up as the nearest horde mob gets closer; the song fades out exactly when the event ends (also on /hordes stop).
+Songs go in config/hordemusic/ (Horde_Music.ogg, or Horde_Music1.ogg, Horde_Music2.ogg, ... played as a looping queue).
+Needs The Hordes.
+'''
+
+[[dependencies.hordemusic]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.hordemusic]]
+modId="minecraft"
+type="required"
+versionRange="[1.21,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.hordemusic]]
+modId="hordes"
+type="optional"
+versionRange="[1.6,)"
+ordering="AFTER"
+side="BOTH"
