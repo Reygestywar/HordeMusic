@@ -23,7 +23,7 @@ Adds **your own songs** to the horde events of [The Hordes](https://modrinth.com
 | The Hordes | 1.6 or newer (tested with 1.6.3g) |
 | Atlas-Lib | The version The Hordes asks for (tested with 1.1.14) |
 
-There is no Fabric, Quilt or Forge version. If The Hordes is missing the game still starts, but this mod writes one warning to the log and does nothing.
+This branch is the NeoForge 1.21.1 version. The Forge 1.20.1 version is in the [`1.20.1-forge`](https://github.com/Reygestywar/HordeMusic/tree/1.20.1-forge) branch. There is no Fabric or Quilt version. If The Hordes is missing the game still starts, but this mod writes one warning to the log and does nothing.
 
 ## Where to install it
 
@@ -92,7 +92,7 @@ N distances give N+1 equal volume levels, relative to `maxVolume`. With the defa
 - **Fixed in 1.0.1:** in 1.0.0 the server or LAN world could crash with `Payload hordemusic:state may not be sent to the client!` when a player with an active horde had no Horde Music on their client. The fix is on the server side, so the **server or LAN host must update**.
 
 ## Not supported
-- Fabric, Quilt, Forge, and any Minecraft version other than 1.21.1.
+- Fabric, Quilt, and any Minecraft version other than 1.21.1 (Forge 1.20.1 has its own version).
 - Other horde mods such as Undead Nights. Only events of The Hordes start the music.
 - mp3, wav or flac files.
 - Different songs for different kinds of hordes, and cross-fading from one song into the next.
