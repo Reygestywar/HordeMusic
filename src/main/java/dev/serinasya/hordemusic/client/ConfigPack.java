@@ -2,14 +2,12 @@ package dev.serinasya.hordemusic.client;
 
 import dev.serinasya.hordemusic.HordeMusic;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.packs.PackLocationInfo;
-import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.event.AddPackFindersEvent;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -19,7 +17,6 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -77,12 +74,11 @@ public final class ConfigPack {
             }
             Files.writeString(assets.resolve("sounds.json"), json.toString(), StandardCharsets.UTF_8);
             Files.writeString(pack.resolve("pack.mcmeta"),
-                    "{\"pack\":{\"description\":\"Horde Music (config)\",\"pack_format\":34}}", StandardCharsets.UTF_8);
+                    "{\"pack\":{\"description\":\"Horde Music (config)\",\"pack_format\":15}}", StandardCharsets.UTF_8);
 
-            PackLocationInfo info = new PackLocationInfo("hordemusic_config", Component.literal("Horde Music (config)"),
-                    PackSource.BUILT_IN, Optional.empty());
-            Pack p = Pack.readMetaAndCreate(info, new PathPackResources.PathResourcesSupplier(pack),
-                    PackType.CLIENT_RESOURCES, new PackSelectionConfig(true, Pack.Position.TOP, false));
+            Pack p = Pack.readMetaAndCreate("hordemusic_config", Component.literal("Horde Music (config)"), true,
+                    id -> new PathPackResources(id, pack, true),
+                    PackType.CLIENT_RESOURCES, Pack.Position.TOP, PackSource.BUILT_IN);
             if (p != null) e.addRepositorySource(consumer -> consumer.accept(p));
         } catch (IOException ex) {
             HordeMusic.LOG.error("[HordeMusic] Failed to prepare the song pack", ex);

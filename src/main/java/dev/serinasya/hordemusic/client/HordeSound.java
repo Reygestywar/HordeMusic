@@ -13,7 +13,7 @@ public class HordeSound extends AbstractTickableSoundInstance {
     public int age = 0;
 
     public static ResourceLocation idFor(int index) {
-        return ResourceLocation.fromNamespaceAndPath(HordeMusic.MODID, "horde_music_" + index);
+        return new ResourceLocation(HordeMusic.MODID, "horde_music_" + index);
     }
 
     public HordeSound(int index, boolean loop, float initialGain) {

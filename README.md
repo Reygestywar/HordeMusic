@@ -15,28 +15,28 @@ Adds **your own songs** to the horde events of [The Hordes](https://modrinth.com
 
 ## Requirements
 
-| | NeoForge |
+| | Forge |
 |---|---|
-| Minecraft | 1.21.1 |
-| Loader | NeoForge 21.1.x |
-| Java | 21 |
-| The Hordes | 1.6 or newer (tested with 1.6.3g) |
-| Atlas-Lib | The version The Hordes asks for (tested with 1.1.14) |
+| Minecraft | 1.20.1 |
+| Loader | Forge 47.x (tested with 47.4.10 and 47.4.29) |
+| Java | 17 |
+| The Hordes | 1.6 or newer (tested with 1.6.3f for 1.20.1) |
+| Atlas-Lib | The version The Hordes asks for (tested with 1.1.12) |
 
-This branch is the NeoForge 1.21.1 version. The Forge 1.20.1 version is in the [`1.20.1-forge`](https://github.com/Reygestywar/HordeMusic/tree/1.20.1-forge) branch. There is no Fabric or Quilt version. If The Hordes is missing the game still starts, but this mod writes one warning to the log and does nothing.
+This branch is the Forge 1.20.1 version. The NeoForge 1.21.1 version is in the [`main`](https://github.com/Reygestywar/HordeMusic/tree/main) branch. There is no Fabric or Quilt version. If The Hordes is missing the game still starts, but this mod writes one warning to the log and does nothing.
 
 ## Where to install it
 
 | Server or LAN host | Your client | Result |
 |---|---|---|
 | Has Horde Music | Has Horde Music | You hear your songs |
-| Has Horde Music | Does not have it | You can join and play normally, without the music. **The server or host needs 1.0.1 or newer** |
+| Has Horde Music | Does not have it | You can join and play normally, without the music. |
 | Does not have it | Has Horde Music | No music, because the server has to report the horde |
 
 In singleplayer one install is enough. The songs are never sent over the network, so every player needs their own files.
 
 ## Setup
-1. Install NeoForge 1.21.1, The Hordes and Atlas-Lib, then put this mod's jar into your `mods` folder.
+1. Install Forge for Minecraft 1.20.1, The Hordes and Atlas-Lib, then put this mod's jar into your `mods` folder.
 2. Start the game once. This creates `config/hordemusic/` and `config/hordemusic-client.toml`.
 3. Put your songs into `config/hordemusic/`. **Only `.ogg` (Ogg Vorbis)**, Minecraft cannot play mp3:
    - one song: `Horde_Music.ogg`
@@ -89,10 +89,9 @@ N distances give N+1 equal volume levels, relative to `maxVolume`. With the defa
 - The volume is calculated for every player from their own distance.
 - Two players can hear different songs at the same time.
 - If you join or rejoin while your horde is active, the music starts within about half a second.
-- **Fixed in 1.0.1:** in 1.0.0 the server or LAN world could crash with `Payload hordemusic:state may not be sent to the client!` when a player with an active horde had no Horde Music on their client. The fix is on the server side, so the **server or LAN host must update**.
 
 ## Not supported
-- Fabric, Quilt, and any Minecraft version other than 1.21.1 (Forge 1.20.1 has its own version).
+- Fabric, Quilt, and any Minecraft version other than 1.20.1 (NeoForge 1.21.1 has its own version).
 - Other horde mods such as Undead Nights. Only events of The Hordes start the music.
 - mp3, wav or flac files.
 - Different songs for different kinds of hordes, and cross-fading from one song into the next.
@@ -100,24 +99,25 @@ N distances give N+1 equal volume levels, relative to `maxVolume`. With the defa
 
 ## Tested and not tested
 
+All of these were done with this Forge version (1.0.1) in local test games with only The Hordes and Atlas-Lib next to it. Playback was checked by reading the state of the sound engine, not by ear.
+
 | Tested | Notes |
 |---|---|
-| Start, loop, fade-out on `/hordes stop`, two-song queue | 1.0.0, singleplayer |
-| Start delay, fade-in, pause between loops, `maxVolume`, `volumeByDistance = false` | 1.0.0, singleplayer |
-| Volume follows mobs of another mod spawned by The Hordes (The Undead Revamped) | 1.0.0, singleplayer |
-| 1.0.1 starts and a horde event runs without errors | 1.0.1, singleplayer, checked in the log |
-| The LAN crash fix | 1.0.1. The crash was reproduced with 1.0.0 on a dedicated server and on a LAN-type host, then the same situation was repeated with 1.0.1 and nothing crashed |
-| Dedicated server with two players | 1.0.1, local test server |
-| Server or host with the mod, one client without it | 1.0.1. That player can join and play during a horde, without music. Tested on a local server and a LAN-type host |
-| Music per player | 1.0.1. With two players, each one only gets music for their own horde. When one horde ends, the other player's song keeps playing |
-| Leaving and rejoining during your own horde | 1.0.1. The song starts again. Tested on a local server and a LAN-type host |
-| 1.0.1 host with a 1.0.0 client | Works, the client still hears its songs |
-| Real two-player session over Essential in a large modpack | 1.0.1, both players had the mod and heard their songs, two hordes at once, no crash |
+| Dedicated server with two players | Forge 47.4.10 server, Forge 47.4.29 clients |
+| LAN-type host with two guests | Everyone only gets music for their own horde |
+| Server or host with the mod, one client without it | That player can join and have a horde, without music and without a crash |
+| Start, volume by distance, `/hordes stop`, natural end of a horde, fade-out | One song and two songs |
+| Leaving and rejoining during your own horde | The song starts again |
+| Starting the game without The Hordes | One warning in the log, nothing else happens |
+| Performance with 349 mobs near the player | About 0.004 ms per server tick for each player with an active horde (a tick has 50 ms). About 0.01 ms per client tick |
+| Performance with 1110 mobs near the player | About 0.014 ms per server tick for each player with an active horde |
 
 | Not tested yet | Notes |
 |---|---|
-| A client without the mod joining over Essential | Only tested on a local server and a LAN-type host |
-| Performance with very many horde mobs | Not measured |
+| Large modpacks, and playing over Essential | Only tested with the NeoForge version |
+| The Hordes newer than 1.6.3f | |
+| Forge older than 47.4.10 | |
+| The switch from the first song to the second, start delay, fade-in, pause between songs | Same code as the NeoForge version, where it was tested |
 | Improved Mobs and Enhanced AI together with this mod | Enhanced AI may change the same mob attribute that marks horde mobs |
 
 ## FAQ
@@ -162,8 +162,8 @@ Releases are on [Modrinth](https://modrinth.com/mod/horde-music).
 ## Building from source
 The Hordes and Atlas-Lib are not in this repository and are not downloaded by Gradle.
 
-1. Install JDK 21.
-2. Download **The Hordes** (1.21.1, 1.6.x) and **Atlas-Lib** (1.21.x) from Modrinth or CurseForge.
+1. Install JDK 21 to run Gradle. The JDK 17 for compiling is downloaded automatically.
+2. Download **The Hordes** (1.20.1, 1.6.x) and **Atlas-Lib** (1.20.1) from Modrinth or CurseForge.
 3. Create a `libs/` folder in the project root and put both jars into it.
 4. Run `./gradlew build` (Windows PowerShell: `.\gradlew.bat build`).
 5. The jar is in `build/libs/`.

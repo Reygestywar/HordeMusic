@@ -3,8 +3,8 @@ package dev.serinasya.hordemusic.client;
 import dev.serinasya.hordemusic.HordeMusic;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.SoundManager;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.client.event.sound.PlaySoundEvent;
 
 import java.util.List;
 
@@ -61,7 +61,8 @@ public final class MusicController {
         }
     }
 
-    public static void onClientTick(ClientTickEvent.Post e) {
+    public static void onClientTick(TickEvent.ClientTickEvent e) {
+        if (e.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) { hardStop(); return; }
         boolean running = active || fadeLeft > 0;
@@ -95,7 +96,7 @@ public final class MusicController {
         if (n <= 0) {
             if (!warnedMissing) {
                 warnedMissing = true;
-                HordeMusic.LOG.warn("[HordeMusic] No songs found. Put ogg files in config/hordemusic/ (Horde_Music.ogg or Horde_Music1.ogg, Horde_Music2.ogg, ...) then restart or press F3+T.");
+                HordeMusic.LOG.warn("[HordeMusic] No songs found. Put ogg files in config/hordemusic/ (Horde_Music.ogg or Horde_Music1.ogg, Horde_Music2.ogg, ...) then restart the game.");
             }
             return;
         }
@@ -122,7 +123,7 @@ public final class MusicController {
         if (sm.getSoundEvent(HordeSound.idFor(songIndex)) == null) {
             if (!warnedMissing) {
                 warnedMissing = true;
-                HordeMusic.LOG.warn("[HordeMusic] Sound {} is not loaded yet. Press F3+T or restart the game after adding songs.", HordeSound.idFor(songIndex));
+                HordeMusic.LOG.warn("[HordeMusic] Sound {} is not loaded yet. Restart the game after adding songs.", HordeSound.idFor(songIndex));
             }
             return;
         }

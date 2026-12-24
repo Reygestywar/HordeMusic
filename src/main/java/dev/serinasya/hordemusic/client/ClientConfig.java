@@ -1,26 +1,26 @@
 package dev.serinasya.hordemusic.client;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public final class ClientConfig {
-    public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED;
-    public static final ModConfigSpec.IntValue MAX_VOLUME;
-    public static final ModConfigSpec.BooleanValue VOLUME_BY_DISTANCE;
-    public static final ModConfigSpec.ConfigValue<List<? extends Number>> DISTANCES;
-    public static final ModConfigSpec.BooleanValue MUTE_VANILLA_MUSIC;
-    public static final ModConfigSpec.IntValue START_DELAY_TICKS;
-    public static final ModConfigSpec.IntValue FADE_IN_TICKS;
-    public static final ModConfigSpec.IntValue FADE_OUT_TICKS;
-    public static final ModConfigSpec.IntValue GAP_TICKS;
-    public static final ModConfigSpec.BooleanValue CONTINUE_QUEUE;
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue ENABLED;
+    public static final ForgeConfigSpec.IntValue MAX_VOLUME;
+    public static final ForgeConfigSpec.BooleanValue VOLUME_BY_DISTANCE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Number>> DISTANCES;
+    public static final ForgeConfigSpec.BooleanValue MUTE_VANILLA_MUSIC;
+    public static final ForgeConfigSpec.IntValue START_DELAY_TICKS;
+    public static final ForgeConfigSpec.IntValue FADE_IN_TICKS;
+    public static final ForgeConfigSpec.IntValue FADE_OUT_TICKS;
+    public static final ForgeConfigSpec.IntValue GAP_TICKS;
+    public static final ForgeConfigSpec.BooleanValue CONTINUE_QUEUE;
 
     static {
-        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         b.comment("Horde Music (client). Songs go in config/hordemusic/ : Horde_Music.ogg, or Horde_Music1.ogg, Horde_Music2.ogg, ...", "Only .ogg files are supported.").push("music");
         ENABLED = b.comment("Turn the mod on/off for this player")
                 .define("enabled", true);
@@ -33,7 +33,7 @@ public final class ClientConfig {
                         "Distance steps in blocks, nearest horde mob. Smaller distance = louder (relative to maxVolume).",
                         "Add as many as you like (distance 1, distance 2, distance 3, ...). With N distances the volume steps down in N+1 equal levels:",
                         "default [10,25,45,70] -> within 10 blocks 100%, within 25 = 80%, within 45 = 60%, within 70 = 40%, farther = 20%.")
-                .defineListAllowEmpty("distances", () -> List.of(10.0, 25.0, 45.0, 70.0), () -> 100.0,
+                .defineListAllowEmpty(List.of("distances"), () -> List.of(10.0, 25.0, 45.0, 70.0),
                         o -> o instanceof Number n && n.doubleValue() > 0);
         MUTE_VANILLA_MUSIC = b.comment("Silence vanilla music while a horde event is active. true or false.")
                 .define("muteVanillaMusic", true);

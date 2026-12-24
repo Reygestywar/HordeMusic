@@ -4,8 +4,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.event.TickEvent;
 
 import java.util.List;
 import java.util.Set;
@@ -20,6 +19,8 @@ public final class ServerLogic {
     private static final Set<UUID> ACTIVE = ConcurrentHashMap.newKeySet();
     private static final Set<UUID> WARNED = ConcurrentHashMap.newKeySet();
 
+    private static final Set<String> FAILED = ConcurrentHashMap.newKeySet();
+
     private ServerLogic() {}
 
     static void register(HordeSource s) {
@@ -29,8 +30,8 @@ public final class ServerLogic {
 
     static boolean hasSources() { return !SOURCES.isEmpty(); }
 
-    static void onServerTick(ServerTickEvent.Post e) {
-        if (SOURCES.isEmpty()) return;
+    static void onServerTick(TickEvent.ServerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || SOURCES.isEmpty()) return;
         MinecraftServer server = e.getServer();
         if (server.getTickCount() % INTERVAL != 0) return;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -55,11 +56,11 @@ public final class ServerLogic {
 
         if (on) {
             // resent every poll so players who rejoin mid-horde get it too
-            if (send(p, new StatePayload(true, nearestHordeMob(p)))) ACTIVE.add(id);
+            if (send(p, new StateMessage(true, nearestHordeMob(p)))) ACTIVE.add(id);
             else ACTIVE.remove(id);
         } else if (was) {
             ACTIVE.remove(id);
-            send(p, new StatePayload(false, 0f));
+            send(p, new StateMessage(false, 0f));
         }
     }
 
@@ -67,7 +68,7 @@ public final class ServerLogic {
         for (HordeSource s : SOURCES) {
             try {
                 if (s.isActive(server, p)) return true;
-            } catch (Throwable ignored) {}
+            } catch (Throwable t) { sourceFailed(s, t); }
         }
         return false;
     }
@@ -75,12 +76,12 @@ public final class ServerLogic {
     private static boolean canReceive(ServerPlayer p) {
         return p.connection != null
                 && !p.hasDisconnected()
-                && p.connection.hasChannel(StatePayload.TYPE);
+                && Network.isPresent(p);
     }
 
-    private static boolean send(ServerPlayer p, StatePayload payload) {
+    private static boolean send(ServerPlayer p, StateMessage message) {
         try {
-            PacketDistributor.sendToPlayer(p, payload);
+            Network.send(p, message);
             WARNED.remove(p.getUUID());
             return true;
         } catch (RuntimeException ex) {
@@ -89,11 +90,15 @@ public final class ServerLogic {
         }
     }
 
-    private static void warnOnce(ServerPlayer p, String message, String detail) {
+    private static void warnOnce(ServerPlayer p, String text, String detail) {
         if (!WARNED.add(p.getUUID())) return;
         String name = p.getGameProfile().getName();
-        if (detail == null) HordeMusic.LOG.warn("[HordeMusic] " + message, name);
-        else HordeMusic.LOG.warn("[HordeMusic] " + message, name, detail);
+        if (detail == null) HordeMusic.LOG.warn("[HordeMusic] " + text, name);
+        else HordeMusic.LOG.warn("[HordeMusic] " + text, name, detail);
+    }
+
+    private static void sourceFailed(HordeSource s, Throwable t) {
+        if (FAILED.add(s.name())) HordeMusic.LOG.error("[HordeMusic] Cannot read the horde state of {}. Is this version supported?", s.name(), t);
     }
 
     static void forget(ServerPlayer p) {
@@ -110,7 +115,7 @@ public final class ServerLogic {
             if (d >= best) continue;
             for (HordeSource s : SOURCES) {
                 boolean hit;
-                try { hit = s.isHordeMob(m); } catch (Throwable t) { hit = false; }
+                try { hit = s.isHordeMob(m); } catch (Throwable t) { hit = false; sourceFailed(s, t); }
                 if (hit) { best = d; break; }
             }
         }

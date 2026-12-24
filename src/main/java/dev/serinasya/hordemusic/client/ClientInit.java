@@ -1,16 +1,16 @@
 package dev.serinasya.hordemusic.client;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 public final class ClientInit {
     private ClientInit() {}
 
     public static void init(IEventBus modBus) {
         modBus.addListener(ConfigPack::onAddPacks);
-        NeoForge.EVENT_BUS.addListener(MusicController::onClientTick);
-        NeoForge.EVENT_BUS.addListener(MusicController::onPlaySound);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> MusicController.hardStop());
+        MinecraftForge.EVENT_BUS.addListener(MusicController::onClientTick);
+        MinecraftForge.EVENT_BUS.addListener(MusicController::onPlaySound);
+        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> MusicController.hardStop());
     }
 }

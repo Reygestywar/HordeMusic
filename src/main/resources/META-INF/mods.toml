@@ -1,11 +1,12 @@
 modLoader="javafml"
-loaderVersion="[4,)"
+loaderVersion="[47,)"
 license="MIT"
 logoFile="logo.png"
 
 [[mods]]
 modId="hordemusic"
 version="1.0.1"
+displayTest="IGNORE_ALL_VERSION"
 displayName="Horde Music"
 authors="Serinasya"
 credits="Built to work with The Hordes by Smileycorp."
@@ -17,22 +18,22 @@ Needs The Hordes.
 '''
 
 [[dependencies.hordemusic]]
-modId="neoforge"
-type="required"
-versionRange="[21.1.0,)"
+modId="forge"
+mandatory=true
+versionRange="[47,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.hordemusic]]
 modId="minecraft"
-type="required"
-versionRange="[1.21,1.22)"
+mandatory=true
+versionRange="[1.20.1,1.21)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.hordemusic]]
 modId="hordes"
-type="optional"
+mandatory=false
 versionRange="[1.6,)"
 ordering="AFTER"
 side="BOTH"

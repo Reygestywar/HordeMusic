@@ -9,7 +9,11 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.smileycorp.hordes.hordeevent.capability.HordeEvent;
 import net.smileycorp.hordes.hordeevent.capability.HordeSavedData;
 
+import java.util.UUID;
+
 final class HordesSource implements HordeSource {
+    private static final UUID HORDE_MARKER = UUID.fromString("51cfe045-4248-409e-be37-556d67de4b97");
+
     @Override public String name() { return "The Hordes"; }
 
     @Override
@@ -17,12 +21,12 @@ final class HordesSource implements HordeSource {
         ServerLevel overworld = server.overworld();
         if (overworld == null) return false;
         HordeEvent ev = HordeSavedData.getData(overworld).getEvent(player);
-        return ev != null && ev.isActive();
+        return ev != null && ev.isActive(player);
     }
 
     @Override
     public boolean isHordeMob(Mob mob) {
         AttributeInstance inst = mob.getAttribute(Attributes.FOLLOW_RANGE);
-        return inst != null && inst.hasModifier(HordeMusic.HORDE_MARKER);
+        return inst != null && inst.getModifier(HORDE_MARKER) != null;
     }
 }
