@@ -1,178 +1,133 @@
 # Horde Music
 
-**Requires The Hordes (and its library Atlas-Lib). This mod adds no music and no mobs by itself: you bring your own `.ogg` songs.**
+Zombies are at your door and Minecraft is playing calm piano? With this mod your own songs play while a horde is after you, and they get louder as the mobs get closer.
 
-Adds **your own songs** to the horde events of [The Hordes](https://modrinth.com/mod/the-hordes): a boss-fight soundtrack in metal, orchestral, lofi, or anything you like.
+Addon for [The Hordes](https://modrinth.com/mod/the-hordes). There's no music in the mod, you bring your own `.ogg` files.
+
+This is the Forge 1.20.1 version. The NeoForge 1.21.1 version is in the [`main`](https://github.com/Reygestywar/HordeMusic/tree/main) branch. Downloads are on [Modrinth](https://modrinth.com/mod/horde-music).
 
 ## What it does
-- **Starts when your horde event starts and stops when it ends**, naturally or with `/hordes stop`, with a fade-out. It asks The Hordes directly, there are no timers and no guessing from mobs. The check runs twice per second, so start and stop can be up to half a second late.
-- **Volume follows distance.** The closer the nearest horde mob, the louder the song. You define the distance steps, or turn this off for a fixed volume.
-- **One song loops. Several songs play as a looping queue**, in order, until the horde is over. There is no limit on the number of songs.
-- **Per player.** Every player hears the songs from their own `config/hordemusic/` folder and uses their own config.
-- **Optional:** a start delay, a fade-in at the start of a horde, and a pause between songs or loops. All are off by default.
-- **Vanilla music is muted** while a horde is active or the song is fading out. You can turn that off.
-- It never changes the pitch and never touches sounds of other mods, including the howl of The Hordes. The song follows the **Music** volume slider.
+- The song starts with your horde and fades out when it ends, also with `/hordes stop`
+- It gets louder as horde mobs get closer. You can change the distances or use a fixed volume
+- One song loops, several songs play in order and start over
+- Everyone uses their own songs and config, so two players can hear different music
+- Vanilla music stays quiet during the horde, unless you turn that off
+- If you want, you can add a start delay, a fade-in and a pause between songs
+- Other mod sounds stay as they are, including the howl of The Hordes
 
-## Requirements
+## What you need
+- Minecraft 1.20.1 with Forge 47.x (Java 17)
+- The Hordes 1.6 or newer (tested with 1.6.3f)
+- Atlas-Lib, the version The Hordes asks for (tested with 1.1.12)
 
-| | Forge |
-|---|---|
-| Minecraft | 1.20.1 |
-| Loader | Forge 47.x (tested with 47.4.10 and 47.4.29) |
-| Java | 17 |
-| The Hordes | 1.6 or newer (tested with 1.6.3f for 1.20.1) |
-| Atlas-Lib | The version The Hordes asks for (tested with 1.1.12) |
+In singleplayer you install it once. In multiplayer it has to be on the server or LAN host, and on every client that wants to hear music. Players without it can still join, they just don't hear anything. If only you have it and the server doesn't, there's no music.
 
-This branch is the Forge 1.20.1 version. The NeoForge 1.21.1 version is in the [`main`](https://github.com/Reygestywar/HordeMusic/tree/main) branch. There is no Fabric or Quilt version. If The Hordes is missing the game still starts, but this mod writes one warning to the log and does nothing.
-
-## Where to install it
-
-| Server or LAN host | Your client | Result |
-|---|---|---|
-| Has Horde Music | Has Horde Music | You hear your songs |
-| Has Horde Music | Does not have it | You can join and play normally, without the music. |
-| Does not have it | Has Horde Music | No music, because the server has to report the horde |
-
-In singleplayer one install is enough. The songs are never sent over the network, so every player needs their own files.
+Songs aren't sent to other players, so everyone needs their own files.
 
 ## Setup
-1. Install Forge for Minecraft 1.20.1, The Hordes and Atlas-Lib, then put this mod's jar into your `mods` folder.
-2. Start the game once. This creates `config/hordemusic/` and `config/hordemusic-client.toml`.
-3. Put your songs into `config/hordemusic/`. **Only `.ogg` (Ogg Vorbis)**, Minecraft cannot play mp3:
+1. Put The Hordes, Atlas-Lib and Horde Music into your `mods` folder
+2. Start the game once, it creates `config/hordemusic/` and `config/hordemusic-client.toml`
+3. Put your songs into `config/hordemusic/`:
    - one song: `Horde_Music.ogg`
-   - several songs: `Horde_Music1.ogg`, `Horde_Music2.ogg`, `Horde_Music3.ogg`, and so on. If `Horde_Music.ogg` exists too, it plays first.
-4. **Restart the game.** Songs are only searched while the game starts. Pressing F3+T does **not** find new or replaced songs.
-5. Start a horde to test it: `/hordes start <player> 6000`. Stop it with `/hordes stop`.
+   - several songs: `Horde_Music1.ogg`, `Horde_Music2.ogg`, `Horde_Music3.ogg` and so on. If `Horde_Music.ogg` is there too, it plays first
+4. Restart the game, F3+T doesn't load new songs
+5. Try it with `/hordes start <player> 6000` and stop it with `/hordes stop`
 
-The names must follow this pattern (upper or lower case does not matter). Any other file name is ignored. Songs play in number order, so 2 comes before 10.
+Files with other names are ignored. Upper and lower case don't matter.
 
-Convert mp3 to ogg with ffmpeg:
+Only `.ogg` (Vorbis) works. You can convert an mp3 with ffmpeg:
 
 `ffmpeg -i song.mp3 -vn -c:a libvorbis -q:a 6 -ar 44100 Horde_Music1.ogg`
 
-The folder `config/hordemusic/.pack` is made by the mod from your songs. Do not edit it, it is rebuilt at every start.
+Leave the `.pack` folder inside `config/hordemusic/` alone, the mod updates it at every start.
 
 ## Config
-The file is `config/hordemusic-client.toml`, section `music`. Every player has their own. There is no server config and no in-game config screen. 20 ticks are 1 second.
+Everything is in `config/hordemusic-client.toml`. Every player has their own file, there's no server config and no config screen. 20 ticks are 1 second.
 
-| Option | Default | Range | Effect |
+| Option | Default | Range | What it does |
 |---|---|---|---|
-| `enabled` | `true` | true / false | Turns the mod on or off for this player |
-| `maxVolume` | `100` | 1 to 100 | The loudest the song ever gets, in percent. The Music slider still applies on top |
-| `volumeByDistance` | `true` | true / false | `true`: louder when horde mobs are close, quieter when far. `false`: always `maxVolume` |
-| `distances` | `[10.0, 25.0, 45.0, 70.0]` | list of numbers above 0 | Distance steps in blocks to the nearest horde mob. Only used with `volumeByDistance = true`. Mobs farther than 160 blocks are not seen, so larger steps have no use |
-| `muteVanillaMusic` | `true` | true / false | Silences vanilla music while a horde is active and during the fade-out |
-| `startDelayTicks` | `0` | 0 to 2400 | Wait between the start of the horde and the first song |
-| `fadeInTicks` | `0` | 0 to 1200 | Fade-in of the first song of a horde. Not used between songs or loops |
-| `fadeOutTicks` | `100` | 0 to 1200 | Fade-out when the horde ends. `0` stops at once |
-| `gapBetweenSongsTicks` | `0` | 0 to 2400 | Silence between songs. With one song it is the pause between two loops |
-| `continueQueueAcrossHordes` | `false` | true / false | `false`: every horde starts with song 1. `true`: it goes on with the song after the last one played. This is forgotten when you close the game |
+| `enabled` | `true` | true / false | Turns the music on or off for you |
+| `maxVolume` | `100` | 1 to 100 | The loudest the song gets, in percent. Your Music slider still applies |
+| `volumeByDistance` | `true` | true / false | Louder when horde mobs are close. With `false` the song always plays at `maxVolume` |
+| `distances` | `[10.0, 25.0, 45.0, 70.0]` | numbers above 0 | Distance steps in blocks to the nearest horde mob. Mobs farther than about 160 blocks don't count |
+| `muteVanillaMusic` | `true` | true / false | Keeps vanilla music quiet until the song has faded out |
+| `startDelayTicks` | `0` | 0 to 2400 | Wait before the first song |
+| `fadeInTicks` | `0` | 0 to 1200 | Fade-in for the first song of a horde |
+| `fadeOutTicks` | `100` | 0 to 1200 | Fade-out when the horde ends, `0` stops at once |
+| `gapBetweenSongsTicks` | `0` | 0 to 2400 | Silence between songs, or between loops if you have one song |
+| `continueQueueAcrossHordes` | `false` | true / false | With `true` the next horde goes on with the next song instead of song 1, until you close the game |
 
-### How `distances` works
-N distances give N+1 equal volume levels, relative to `maxVolume`. With the default:
+With the default distances the song plays at 100% within 10 blocks, 80% within 25, 60% within 45, 40% within 70 and 20% beyond that. Add or remove steps as you like, the volume is split evenly. An empty list `[]` means always 100%.
 
-| Nearest horde mob | Volume |
-|---|---|
-| within 10 blocks | 100% |
-| within 25 blocks | 80% |
-| within 45 blocks | 60% |
-| within 70 blocks | 40% |
-| farther, or no horde mob yet | 20% |
+## Good to know
+- You only hear music during your own horde, not a friend's
+- Hordes only run in the Overworld, and The Hordes pauses yours while you're away, even for days. In 1.0.1 the song keeps playing in other dimensions until the horde is over, `/hordes stop` ends both
+- The song often starts quiet because no mobs have spawned nearby yet
+- Other horde mods, such as Undead Nights, don't start the music
+- You can't pick different songs for different hordes, and songs don't blend into each other
+- A very long single song uses more memory, because it's loaded all at once. Several songs are streamed
+- There's no Fabric or Quilt version
 
-- The volume does not jump. From the quietest to the loudest level takes about 1 second, the way back about 3 seconds.
-- An empty list `[]` means always 100% of `maxVolume`.
-- Right after the start there are often no horde mobs yet, so the song begins at the quietest level.
-- Only mobs in your own dimension count.
-
-## Multiplayer and LAN
-- Horde events in The Hordes belong to a player. You hear music during **your own** event. When only your friend has a horde, only your friend hears music.
-- The volume is calculated for every player from their own distance.
-- Two players can hear different songs at the same time.
-- If you join or rejoin while your horde is active, the music starts within about half a second.
-
-## Not supported
-- Fabric, Quilt, and any Minecraft version other than 1.20.1 (NeoForge 1.21.1 has its own version).
-- Other horde mods such as Undead Nights. Only events of The Hordes start the music.
-- mp3, wav or flac files.
-- Different songs for different kinds of hordes, and cross-fading from one song into the next.
-- Loading new songs without restarting the game.
-
-## Tested and not tested
-
-All of these were done with this Forge version (1.0.1) in local test games with only The Hordes and Atlas-Lib next to it. Playback was checked by reading the state of the sound engine, not by ear.
+## Tested
 
 | Tested | Notes |
 |---|---|
-| Dedicated server with two players | Forge 47.4.10 server, Forge 47.4.29 clients |
-| LAN-type host with two guests | Everyone only gets music for their own horde |
-| Server or host with the mod, one client without it | That player can join and have a horde, without music and without a crash |
-| Start, volume by distance, `/hordes stop`, natural end of a horde, fade-out | One song and two songs |
-| Leaving and rejoining during your own horde | The song starts again |
-| Starting the game without The Hordes | One warning in the log, nothing else happens |
-| Performance with 349 mobs near the player | About 0.004 ms per server tick for each player with an active horde (a tick has 50 ms). About 0.01 ms per client tick |
-| Performance with 1110 mobs near the player | About 0.014 ms per server tick for each player with an active horde |
+| One song and two songs | Start, volume by distance, fade-out, `/hordes stop` and a horde that ends by itself |
+| Two players on a local server | Each player only gets music for their own horde |
+| A player without the mod | Can join and have a horde, no music and no crash |
+| Leaving and rejoining during a horde | The song starts again |
+| Without The Hordes | The game starts, one warning in the log |
+| Performance | With about 350 mobs near one player the mod used well under 1% of a server tick |
 
 | Not tested yet | Notes |
 |---|---|
-| Large modpacks, and playing over Essential | Only tested with the NeoForge version |
-| The Hordes newer than 1.6.3f | |
-| Forge older than 47.4.10 | |
-| The switch from the first song to the second, start delay, fade-in, pause between songs | Same code as the NeoForge version, where it was tested |
-| Improved Mobs and Enhanced AI together with this mod | Enhanced AI may change the same mob attribute that marks horde mobs |
+| A real playthrough with sound | The songs start and stop correctly, but nobody has listened to a whole horde yet |
+| Big modpacks, and playing over Essential | Only the NeoForge version so far |
+| Dimensions from other mods | |
+| The Hordes newer than 1.6.3f, Forge older than 47.4.10 | |
+| Switching to the second song, start delay, fade-in and pauses | Only the NeoForge version so far |
+| Improved Mobs and Enhanced AI | Enhanced AI may change the same mob attribute that marks horde mobs |
 
 ## FAQ
-**Can mobs from other mods count for the distance volume?**
-Yes, if **both** conditions are true:
-1. **The mob is spawned by The Hordes.** Its id must be registered in The Hordes' spawn tables at `config/hordes/data/hordes/horde_data/tables/`. Entries look like `"modid:mob-weight-minDay-maxDay"`, for example `"undead_revamp2:thehunter-20-0-0"` (0 as max day means no limit).
-2. **A horde event is actively running.**
+**Can mobs from other mods count for the volume?**
 
-It does not matter which mod the mob comes from. Every mob that The Hordes spawns for the event is recognized.
+Yes, if both of these are true:
+1. The Hordes spawned the mob. Its id has to be in the spawn tables at `config/hordes/data/hordes/horde_data/tables/`, written as `"modid:mob-weight-minDay-maxDay"`, for example `"undead_revamp2:thehunter-20-0-0"` (0 as max day means no limit)
+2. A horde is running
 
-**Do mobs I `/summon` count?**
-No. Only mobs spawned by the horde event count.
+Mobs you `/summon` don't count.
 
-**My horde does not start at all. Is that this mod?**
-No, Horde Music never starts or stops hordes. A common cause is a spawn table that lists mobs of a mod you do not have installed. Then `latest.log` says `Spawntable is empty, canceling event start`. Fix the table of The Hordes.
+**My horde doesn't start at all. Is that this mod?**
 
-**The horde runs, but I hear nothing.**
-Check these in order: (1) the file name and the `.ogg` format, (2) you restarted after adding the file, (3) the Music slider is not at 0, (4) `enabled = true`, (5) the horde is yours and not another player's, (6) the server has the mod. Then search `latest.log` for `[HordeMusic]`. It should say `N song(s) found` and `Event source registered: The Hordes`.
+No, Horde Music never starts or stops hordes. Often a spawn table lists mobs from a mod you don't have. Then `latest.log` says `Spawntable is empty, canceling event start`, and you have to fix that table.
 
-**The log says "The song keeps stopping within 2 seconds, giving up".**
-The file is broken, not real Ogg Vorbis, or shorter than 2 seconds. After three quick failures in a row the mod stays silent until the next horde.
+**The horde runs, but I hear nothing**
 
-**There is a silent gap when the song loops.**
-With `gapBetweenSongsTicks = 0` the mod adds no silence. The gap is inside your file, at its start or end. Trim it in an audio editor.
+Check the file name and format, restart after adding songs, and make sure the Music slider isn't at 0 and `enabled` is `true`. The horde also has to be yours, and the server needs the mod. If it's still quiet, search `latest.log` for `[HordeMusic]`. You should see `song(s) found` and `Event source registered: The Hordes`.
 
-**What about the zombie howl at the start of a horde?**
-That is a sound of The Hordes and this mod never touches it. To hear it first, set `startDelayTicks`. You can replace the howl itself in The Hordes' config: `config/hordes/assets/hordes/sounds/horde_spawn.ogg`.
+**The log says "The song keeps stopping within 2 seconds, giving up"**
 
-**What happens when a new horde starts during the fade-out?**
-The song comes back up, without start delay and without fade-in.
+The file is broken, isn't real Ogg Vorbis, or is shorter than 2 seconds. The mod tries again at the next horde.
 
-**Can I use any song?**
-Use only songs you have the right to use. The mod includes none.
+**There's a silent gap when my song loops**
 
-## Known limits
-- A single song is loaded into memory completely. Several songs are streamed. A very long single song therefore needs more memory.
-- The server looks for horde mobs within about 160 blocks of each player who has an active horde and can receive the music.
+If `gapBetweenSongsTicks` is 0, the silence is in the file itself. Trim the start and end in an audio editor.
 
-## Download
-Releases are on [Modrinth](https://modrinth.com/mod/horde-music).
+**Can I hear the zombie howl before the music?**
 
-## Building from source
-The Hordes and Atlas-Lib are not in this repository and are not downloaded by Gradle.
+Yes, set `startDelayTicks`. The howl belongs to The Hordes, you can replace it at `config/hordes/assets/hordes/sounds/horde_spawn.ogg`.
 
-1. Install JDK 21 to run Gradle. The JDK 17 for compiling is downloaded automatically.
-2. Download **The Hordes** (1.20.1, 1.6.x) and **Atlas-Lib** (1.20.1) from Modrinth or CurseForge.
-3. Create a `libs/` folder in the project root and put both jars into it.
-4. Run `./gradlew build` (Windows PowerShell: `.\gradlew.bat build`).
-5. The jar is in `build/libs/`.
+**What if The Hordes is missing?**
 
-The build works locally with JDK 21 and the Gradle wrapper. There is no CI.
+The game still starts, but there's no music and you get a warning in the log.
 
-## License
-MIT. The mod only compiles against The Hordes and includes none of its code. It includes no music.
+## Building
+1. Install JDK 21 to run Gradle, it downloads JDK 17 by itself
+2. Put the jars of The Hordes (1.20.1, 1.6.x) and Atlas-Lib (1.20.1) into a `libs/` folder in the project root, Gradle doesn't download them
+3. Run `./gradlew build`, the jar ends up in `build/libs/`
 
-## Credits
-- [The Hordes](https://modrinth.com/mod/the-hordes) by Smileycorp.
-- Project scaffolding based on the NeoForged MDK template (MIT).
+## Bugs
+Found a bug? [Tell me on GitHub](https://github.com/Reygestywar/HordeMusic/issues), a `latest.log` helps a lot.
+
+## Credits and license
+[The Hordes](https://modrinth.com/mod/the-hordes) is made by Smileycorp. Horde Music is a separate mod under the MIT license and doesn't include any code from The Hordes. The project setup is based on the NeoForged MDK template (MIT).
