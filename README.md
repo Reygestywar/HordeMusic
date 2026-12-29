@@ -52,7 +52,7 @@ Everything is in `config/hordemusic-client.toml`. Every player has their own fil
 | `distances` | `[10.0, 25.0, 45.0, 70.0]` | numbers above 0 | Distance steps in blocks to the nearest horde mob. Mobs farther than about 160 blocks don't count |
 | `muteVanillaMusic` | `true` | true / false | Keeps vanilla music quiet until the song has faded out |
 | `startDelayTicks` | `0` | 0 to 2400 | Wait before the first song |
-| `fadeInTicks` | `0` | 0 to 1200 | Fade-in for the first song of a horde |
+| `fadeInTicks` | `0` | 0 to 1200 | Fade-in for the first song of a horde. After another dimension it's always at least 2 seconds |
 | `fadeOutTicks` | `100` | 0 to 1200 | Fade-out when the horde ends, `0` stops at once |
 | `gapBetweenSongsTicks` | `0` | 0 to 2400 | Silence between songs, or between loops if you have one song |
 | `continueQueueAcrossHordes` | `false` | true / false | With `true` the next horde goes on with the next song instead of song 1, until you close the game |
@@ -61,7 +61,7 @@ With the default distances the song plays at 100% within 10 blocks, 80% within 2
 
 ## Good to know
 - You only hear music during your own horde, not a friend's
-- Hordes only run in the Overworld, and The Hordes pauses yours while you're away, even for days. In 1.0.1 the song keeps playing in other dimensions until the horde is over, `/hordes stop` ends both
+- Hordes only run in the Overworld, and The Hordes pauses yours while you're away, even for days. The music stops in other dimensions. If the horde is still going when you come back, the song you left on fades in and plays from its start
 - The song often starts quiet because no mobs have spawned nearby yet
 - Other horde mods, such as Undead Nights, don't start the music
 - You can't pick different songs for different hordes, and songs don't blend into each other
@@ -77,13 +77,17 @@ With the default distances the song plays at 100% within 10 blocks, 80% within 2
 | Two players on a local server | Each player only gets music for their own horde |
 | A player without the mod | Can join and have a horde, no music and no crash |
 | Leaving and rejoining during a horde | The song starts again |
+| Performance | With about 350 mobs near one player the FPS stayed the same and the mod used well under 1% of a server tick |
 | Two players over Essential in a big modpack | Tested with 1.0.1, both had the mod |
+| Nether and back during a horde | No music outside the Overworld, the same song fades in after you return. Also on a local server, and after dying in the Nether |
+
+The Nether and performance tests are from 1.0.2, the rest was done with 1.0.0 and 1.0.1.
 
 | Not tested yet | Notes |
 |---|---|
+| Changing dimension over Essential | Only singleplayer and a local server so far |
 | Dimensions from other mods | |
 | A player without the mod joining over Essential | Only local so far |
-| Performance with lots of horde mobs | Not measured on NeoForge |
 | Improved Mobs and Enhanced AI | Enhanced AI may change the same mob attribute that marks horde mobs |
 
 ## FAQ
@@ -93,7 +97,7 @@ Yes, if both of these are true:
 1. The Hordes spawned the mob. Its id has to be in the spawn tables at `config/hordes/data/hordes/horde_data/tables/`, written as `"modid:mob-weight-minDay-maxDay"`, for example `"undead_revamp2:thehunter-20-0-0"` (0 as max day means no limit)
 2. A horde is running
 
-Mobs you `/summon` don't count.
+Mobs you summon yourself don't count.
 
 **My horde doesn't start at all. Is that this mod?**
 

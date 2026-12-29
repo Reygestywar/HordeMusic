@@ -15,7 +15,8 @@ final class HordesSource implements HordeSource {
     @Override
     public boolean isActive(MinecraftServer server, ServerPlayer player) {
         ServerLevel overworld = server.overworld();
-        if (overworld == null) return false;
+        // The Hordes pauses the event while the player is in another dimension
+        if (overworld == null || player.serverLevel() != overworld) return false;
         HordeEvent ev = HordeSavedData.getData(overworld).getEvent(player);
         return ev != null && ev.isActive();
     }
